@@ -1,0 +1,56 @@
+services:
+  void-db:
+    image: postgres:15-alpine
+    container_name: void-db
+    environment:
+      - POSTGRES_USER=void_user
+      - POSTGRES_PASSWORD=void_pass
+      - POSTGRES_DB=void_engine
+    volumes:
+      - void_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  void-redis:
+    image: redis:7-alpine
+    container_name: void-redis
+
+  void-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: void-api
+    depends_on:
+      - void-db
+      - void-redis
+    command: sh -c "npx prisma db push && npm run dev"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+      - /app/dist
+    environment:
+      - DATABASE_URL=postgresql://void_user:void_pass@void-db:5432/void_engine?schema=public
+      - REDIS_URL=redis://void-redis:6379
+      - PORT=3000
+    env_file:
+      - ./backend/.env
+    ports:
+      - "3000:3000"
+
+  void-app:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: development
+    container_name: void-app
+    depends_on:
+      - void-api
+    command: npm run dev -- --host
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+
+volumes:
+  void_data:

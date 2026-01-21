@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+    --color-void-indigo: #818cf8;
+    --color-void-rose: #f472b6;
+    --color-void-amber: #fbbf24;
+    --color-void-cyan: #22d3ee;
+    --color-void-black: #000000;
+
+    --font-outfit: "Outfit", sans-serif;
+    --font-space: "Space Grotesk", sans-serif;
+}
+
+@layer base {
+
+    body,
+    html {
+        @apply m-0 p-0 w-full min-h-screen bg-black text-white antialiased overflow-x-hidden select-none;
+        font-family: var(--font-outfit);
+    }
+}
+
+/* 💎 THE LIQUID GLASS ENGINE (V.2 - Stable & Premium) */
+@utility glass-liquid {
+    @apply relative transition-all duration-700 overflow-hidden;
+    background: rgba(255, 255, 255, 0.06);
+    border: 0.5px solid rgba(255, 255, 255, 0.1);
+    border-top-color: rgba(255, 255, 255, 0.2);
+    box-shadow:
+        0 15px 40px -10px rgba(0, 0, 0, 0.9),
+        inset 0 1px 1px 0 rgba(255, 255, 255, 0.03);
+
+    /* Aurora Core (Internal, will not leak) */
+    &::after {
+        content: "";
+        @apply absolute inset-0 pointer-events-none opacity-[0.08];
+        background: radial-gradient(circle at 20% 20%, var(--color-void-indigo), transparent 55%),
+            radial-gradient(circle at 80% 80%, var(--color-void-rose), transparent 55%);
+    }
+
+    &:hover {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.04) 100%);
+        border-color: rgba(255, 255, 255, 0.3);
+        box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 1);
+    }
+
+    &:active {
+        @apply brightness-100;
+    }
+}
+
+@utility navigation-bar {
+    @apply relative transition-all duration-700 overflow-hidden;
+    background: rgba(20, 18, 50, 0.92);
+    border: 1px solid rgba(129, 140, 248, 0.2);
+    box-shadow: 0 15px 40px -10px rgba(0, 0, 0, 0.9);
+}
+
+@utility v-background {
+    @apply fixed inset-0 z-0 bg-black overflow-hidden pointer-events-none;
+}
+
+@utility v-root {
+    @apply relative z-10 flex flex-col w-full max-w-[550px] mx-auto;
+}
+
+@utility v-screen {
+    @apply flex flex-col flex-1 gap-6 pb-32 pt-2;
+}
+
+/* 💠 THE CARD */
+@utility v-card {
+    @apply glass-liquid p-5 rounded-2xl;
+}
+
+/* 🏷 TYPOGRAPHY */
+@utility text-archetype {
+    @apply text-[20px] font-bold tracking-[0.4em] font-space uppercase text-white/90;
+}
+
+@utility text-meter {
+    @apply text-[10px] font-black tracking-widest font-space text-white/60 uppercase;
+}
+
+@utility text-label-xs {
+    @apply text-[10px] font-black tracking-[0.2em] text-white uppercase font-outfit;
+}
+
+@utility text-label-sm {
+    @apply text-[11px] font-black tracking-[0.3em] text-white uppercase font-outfit;
+}
+
+@utility text-h1 {
+    @apply text-[32px] font-black font-space text-white uppercase tracking-tighter leading-none;
+}
+
+@utility v-header {
+    @apply flex items-center justify-between;
+}
+
+@utility text-gradient {
+    @apply bg-clip-text text-transparent bg-white;
+}
+
+@utility no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@utility v-badge {
+    @apply px-1.5 py-0.5 rounded border text-[8px] font-black uppercase tracking-tighter;
+}
+
+@layer utilities {
+    .animate-pulse-slow {
+        animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    .animate-flicker {
+        animation: flicker 2s linear infinite;
+    }
+}
+
+@keyframes pulse-slow {
+
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+@keyframes flicker {
+    0% {
+        opacity: 1;
+    }
+
+    5% {
+        opacity: 0.2;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    55% {
+        opacity: 1;
+    }
+
+    60% {
+        opacity: 0.3;
+    }
+
+    65% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
